@@ -197,7 +197,7 @@ studio配置
 
 ![image-20250702131307661](https://mypicture-1258720957.cos.ap-nanjing.myqcloud.com/image-20250702131307661.png)
 
-![image-20250702114757460](https://mypicture-1258720957.cos.ap-nanjing.myqcloud.com/image-20250702114757460.png)
+![img](https://mypicture-1258720957.cos.ap-nanjing.myqcloud.com/Obsidian/QQ_1751461596354.png)
 
 ### **跨平台注意事项**
 
