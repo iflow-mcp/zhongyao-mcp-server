@@ -111,7 +111,11 @@ uvx zhongyao-mcp-server
 docker build -t zhongyao_mcp_server .
 ```
 
+<<<<<<< HEAD
 ![88ac744c-bc42-4474-b3f4-7d70dfae5e8d](https://mypicture-1258720957.cos.ap-nanjing.myqcloud.com/88ac744c-bc42-4474-b3f4-7d70dfae5e8d.png)
+=======
+![img](https://mypicture-1258720957.cos.ap-nanjing.myqcloud.com/Obsidian/QQ_1751384048751.png)
+>>>>>>> 878e343883736ca0c95daa5f87413fa1568d0eb0
 
 打包好镜像，我们可以查看容器镜像
 
@@ -133,8 +137,11 @@ docker run -d -p 8003:8003 --name zhongyao_mcp_server_instance zhongyao_mcp_serv
 
 添加以下配置。请务必将 `DOUBAO_API_KEY` 替换为您的实际火山引擎豆包 API 密钥。
 
+<<<<<<< HEAD
 studio 使用配置文件方式
 
+=======
+>>>>>>> 878e343883736ca0c95daa5f87413fa1568d0eb0
 ```json
 {
   "mcpServers": {
@@ -151,6 +158,7 @@ studio 使用配置文件方式
     }
   }
 }
+<<<<<<< HEAD
 ```
 
 studio 使用从环境变量加载
@@ -186,6 +194,10 @@ studio 使用从环境变量加载
 sse配置
 
 ```json
+=======
+
+sse配置
+>>>>>>> 878e343883736ca0c95daa5f87413fa1568d0eb0
 {
   "mcpServers": {
     "zhongyao-mcp-server": {
@@ -225,7 +237,14 @@ sse配置
 
 ![image-20250702131329038](https://mypicture-1258720957.cos.ap-nanjing.myqcloud.com/image-20250702131329038.png)
 
+<<<<<<< HEAD
 stdio配置
+=======
+```json
+studio配置
+
+```
+>>>>>>> 878e343883736ca0c95daa5f87413fa1568d0eb0
 
 ![image-20250702131307661](https://mypicture-1258720957.cos.ap-nanjing.myqcloud.com/image-20250702131307661.png)
 
@@ -376,7 +395,11 @@ uvx zhongyao-mcp-server --verbose
 
 **作者**:  zhouqingyu666  邮箱 ：zhouqingyu666@aisino.com
 
+<<<<<<< HEAD
 **版本**: v0.0.5
+=======
+**版本**: v0.0.3
+>>>>>>> 878e343883736ca0c95daa5f87413fa1568d0eb0
 
 - 初始版本发布
 - 支持文生图、文生视频、图生视频、文字生成语音、中药短视频功能
