@@ -48,40 +48,85 @@ VIDEO_GENERATION_TIMEOUT = None
 
 # --- 加载配置 ---
 def load_config():
-    """从 config.ini 文件加载配置"""
+    """从 config.ini 文件加载配置，优先使用环境变量"""
     global API_KEY, BASE_URL, DEFAULT_CHAT_MODEL, DEFAULT_IMAGE_MODEL, DEFAULT_VIDEO_MODEL
     global TTS_API_KEY, TTS_BASE_URL, COS_REGION, COS_SECRET_ID, COS_SECRET_KEY, COS_BUCKET
     global IMAGEMAGICK_BINARY, FONT_PATH
     global VIDEO_GENERATION_TIMEOUT
 
-    # 优先从环境变量加载 API_KEY
+    # ==================== 代码修改开始 ====================
+    # 步骤1: 优先从环境变量加载所有配置项
+    # 遵循 `DOUBAO_API_KEY` 的模式，为每个配置项检查其对应的环境变量
+    
     env_api_key = os.getenv("DOUBAO_API_KEY")
     if env_api_key:
         API_KEY = env_api_key
         print("API 密钥已从环境变量 DOUBAO_API_KEY 加载。")
+        
+    env_base_url = os.getenv("DOUBAO_BASE_URL")
+    if env_base_url:
+        BASE_URL = env_base_url
+        print("base_url 已从环境变量 DOUBAO_BASE_URL 加载。")
+
+    env_chat_model = os.getenv("DOUBAO_CHAT_MODEL")
+    if env_chat_model:
+        DEFAULT_CHAT_MODEL = env_chat_model
+        print("chat_model 已从环境变量 DOUBAO_CHAT_MODEL 加载。")
+
+    env_image_model = os.getenv("DOUBAO_IMAGE_MODEL")
+    if env_image_model:
+        DEFAULT_IMAGE_MODEL = env_image_model
+        print("image_model 已从环境变量 DOUBAO_IMAGE_MODEL 加载。")
+        
+    env_video_model = os.getenv("DOUBAO_VIDEO_MODEL")
+    if env_video_model:
+        DEFAULT_VIDEO_MODEL = env_video_model
+        print("video_model 已从环境变量 DOUBAO_VIDEO_MODEL 加载。")
+
+    env_tts_api_key = os.getenv("TTS_API_KEY")
+    if env_tts_api_key:
+        TTS_API_KEY = env_tts_api_key
+        print("tts_api_key 已从环境变量 TTS_API_KEY 加载。")
+        
+    env_tts_base_url = os.getenv("TTS_BASE_URL")
+    if env_tts_base_url:
+        TTS_BASE_URL = env_tts_base_url
+        print("tts_base_url 已从环境变量 TTS_BASE_URL 加载。")
+
+    env_cos_region = os.getenv("COS_REGION")
+    if env_cos_region:
+        COS_REGION = env_cos_region
+        print("cos_region 已从环境变量 COS_REGION 加载。")
+
+    env_cos_secret_id = os.getenv("COS_SECRET_ID")
+    if env_cos_secret_id:
+        COS_SECRET_ID = env_cos_secret_id
+        print("cos_secret_id 已从环境变量 COS_SECRET_ID 加载。")
+
+    env_cos_secret_key = os.getenv("COS_SECRET_KEY")
+    if env_cos_secret_key:
+        COS_SECRET_KEY = env_cos_secret_key
+        print("cos_secret_key 已从环境变量 COS_SECRET_KEY 加载。")
+
+    env_cos_bucket = os.getenv("COS_BUCKET")
+    if env_cos_bucket:
+        COS_BUCKET = env_cos_bucket
+        print("cos_bucket 已从环境变量 COS_BUCKET 加载。")
+    # ==================== 代码修改结束 ====================
     
     config = configparser.ConfigParser()
-    
-    # ==================== 代码修改开始 ====================
-    # 核心修改：从环境变量 'ini' 读取配置文件路径。
-    # 如果'ini'环境变量不存在，则退回到原始行为，查找当前目录下的 'config.ini'。
-    # 这样既支持MCP配置，也方便本地直接运行测试。
     config_file_path = os.getenv('ini', 'config.ini')
     print(f"正在尝试从路径加载配置: {config_file_path}")
-    # ==================== 代码修改结束 ====================
 
     if not os.path.exists(config_file_path):
-        # 更新错误提示，让用户知道可以通过环境变量配置
-        print(f"错误: 配置文件 '{config_file_path}' 未找到。请检查路径或 'ini' 环境变量的设置。")
-        if not API_KEY:
-            return
+        print(f"警告: 配置文件 '{config_file_path}' 未找到。将仅依赖环境变量或默认值。")
     else:
-        # 增加 encoding='utf-8' 以支持包含中文字符的配置文件路径或内容
         config.read(config_file_path, encoding='utf-8')
 
     try:
-        # 后续读取配置的逻辑保持不变
-        VIDEO_GENERATION_TIMEOUT = config.getint('Models', 'video_generation_timeout', fallback=480)
+        # 步骤2: 从配置文件加载，但仅在相应全局变量尚未被环境变量设置时生效
+        if VIDEO_GENERATION_TIMEOUT is None:
+            VIDEO_GENERATION_TIMEOUT = config.getint('Models', 'video_generation_timeout', fallback=480)
 
         if not API_KEY:
             API_KEY = config.get('api', 'api_key', fallback=None)
@@ -91,26 +136,38 @@ def load_config():
             else:
                 print("API 密钥已从 config.ini 成功加载。")
 
-        BASE_URL = config.get('api', 'base_url', fallback='https://ark.cn-beijing.volces.com/api/v3')
-        DEFAULT_CHAT_MODEL = config.get('Models', 'chat_model', fallback='deepseek-V3')
-        DEFAULT_IMAGE_MODEL = config.get('Models', 'image_model', fallback='doubao-seedream-3-0-t2i-250415')
-        DEFAULT_VIDEO_MODEL = config.get('Models', 'video_model', fallback='doubao-seedance-1-0-lite-t2v-250428')
+        if not BASE_URL:
+            BASE_URL = config.get('api', 'base_url', fallback='https://ark.cn-beijing.volces.com/api/v3')
+        if not DEFAULT_CHAT_MODEL:
+            DEFAULT_CHAT_MODEL = config.get('Models', 'chat_model', fallback='deepseek-V3')
+        if not DEFAULT_IMAGE_MODEL:
+            DEFAULT_IMAGE_MODEL = config.get('Models', 'image_model', fallback='doubao-seedream-3-0-t2i-250415')
+        if not DEFAULT_VIDEO_MODEL:
+            DEFAULT_VIDEO_MODEL = config.get('Models', 'video_model', fallback='doubao-seedance-1-0-lite-t2v-250428')
         
-        TTS_API_KEY = config.get('edgetts', 'tts_api_key', fallback=None)
-        TTS_BASE_URL = config.get('edgetts', 'tts_base_url', fallback=None)
+        if not TTS_API_KEY:
+            TTS_API_KEY = config.get('edgetts', 'tts_api_key', fallback=None)
+        if not TTS_BASE_URL:
+            TTS_BASE_URL = config.get('edgetts', 'tts_base_url', fallback=None)
         
-        COS_REGION = config.get('common', 'cos_region', fallback=None)
-        COS_SECRET_ID = config.get('common', 'cos_secret_id', fallback=None)
-        COS_SECRET_KEY = config.get('common', 'cos_secret_key', fallback=None)
-        COS_BUCKET = config.get('common', 'cos_bucket', fallback=None)
+        if not COS_REGION:
+            COS_REGION = config.get('common', 'cos_region', fallback=None)
+        if not COS_SECRET_ID:
+            COS_SECRET_ID = config.get('common', 'cos_secret_id', fallback=None)
+        if not COS_SECRET_KEY:
+            COS_SECRET_KEY = config.get('common', 'cos_secret_key', fallback=None)
+        if not COS_BUCKET:
+            COS_BUCKET = config.get('common', 'cos_bucket', fallback=None)
         
-        IMAGEMAGICK_BINARY = config.get('common', 'imagemagick_binary', fallback=None)
-        FONT_PATH = config.get('common', 'font_path', fallback=None)
+        if not IMAGEMAGICK_BINARY:
+            IMAGEMAGICK_BINARY = config.get('common', 'imagemagick_binary', fallback=None)
+        if not FONT_PATH:
+            FONT_PATH = config.get('common', 'font_path', fallback=None)
 
         print(f"视频生成任务超时设置为: {VIDEO_GENERATION_TIMEOUT} 秒")
 
         if not COS_SECRET_ID or 'YOUR_COS_SECRET_ID' in COS_SECRET_ID:
-            print("警告: 'config.ini' 中的 [common] COS配置 未正确设置。TTS和视频合成功能将不可用。")
+            print("警告: [common] COS配置未正确设置 (通过环境变量或config.ini)。TTS和视频合成功能将不可用。")
 
     except (configparser.NoSectionError, configparser.NoOptionError) as e:
         print(f"读取配置文件时出错: {e}")
@@ -355,7 +412,7 @@ def generate_audio_from_text(text: str, voice: str = "zh-CN-XiaoxiaoNeural", spe
     if not all([TTS_BASE_URL, COS_REGION, COS_SECRET_ID, COS_SECRET_KEY, COS_BUCKET]):
         return {"success": False, "error": "TTS or COS configuration is missing."}
     try:
-        tts_client = OpenAI(api_key=TTS_API_KEY, base_url=TTS_BASE_URL)
+        tts_client = OpenAI(api_key=TTS_API_KEY, base_url=TTS_BASE_URL,timeout=60.0)
         response = tts_client.audio.speech.create(model="tts-1", input=text, voice=voice, response_format="mp3", speed=speed)
         upload_result = _upload_to_cos_from_memory(response.content, _generate_timestamp_filename('mp3'))
         if upload_result.get("success"):

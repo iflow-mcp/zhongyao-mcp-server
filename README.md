@@ -111,7 +111,7 @@ uvx zhongyao-mcp-server
 docker build -t zhongyao_mcp_server .
 ```
 
-![img](https://mypicture-1258720957.cos.ap-nanjing.myqcloud.com/Obsidian/QQ_1751384048751.png)
+![88ac744c-bc42-4474-b3f4-7d70dfae5e8d](https://mypicture-1258720957.cos.ap-nanjing.myqcloud.com/88ac744c-bc42-4474-b3f4-7d70dfae5e8d.png)
 
 打包好镜像，我们可以查看容器镜像
 
@@ -133,6 +133,8 @@ docker run -d -p 8003:8003 --name zhongyao_mcp_server_instance zhongyao_mcp_serv
 
 添加以下配置。请务必将 `DOUBAO_API_KEY` 替换为您的实际火山引擎豆包 API 密钥。
 
+studio 使用配置文件方式
+
 ```json
 {
   "mcpServers": {
@@ -149,8 +151,41 @@ docker run -d -p 8003:8003 --name zhongyao_mcp_server_instance zhongyao_mcp_serv
     }
   }
 }
+```
+
+studio 使用从环境变量加载
+
+```json
+{
+  "mcpServers": {
+    "zhongyao-mcp-server": {
+      "name": "中药AI视频生成服务",
+      "description": "提供中药信息查询、文案、语音、视频生成及最终合成的服务。",
+      "command": "uvx",
+      "args": [
+        "zhongyao-mcp-server"
+      ],
+      "env": {
+        "DOUBAO_API_KEY": "火山引擎APIKEY",
+        "DOUBAO_BASE_URL": "https://ark.cn-beijing.volces.com/api/v3",
+        "DOUBAO_CHAT_MODEL": "deepseek-v3-250324",
+        "DOUBAO_IMAGE_MODEL": "doubao-seedream-3-0-t2i-250415",
+        "DOUBAO_VIDEO_MODEL": "doubao-seedance-1-0-lite-t2v-250428",
+        "TTS_API_KEY": "自定义TTS密码",
+        "TTS_BASE_URL": "https://edgettsapi.duckcloud.fun/v1",
+        "COS_REGION": "ap-nanjing",
+        "COS_SECRET_ID": "AKID0036B**********zSI1VjgO9qPl",
+        "COS_SECRET_KEY": "IZhavCL********88XUFqGTUOFvS",
+        "COS_BUCKET": "tts-1258720957"
+      }
+    }
+  }
+}
+```
 
 sse配置
+
+```json
 {
   "mcpServers": {
     "zhongyao-mcp-server": {
@@ -190,14 +225,11 @@ sse配置
 
 ![image-20250702131329038](https://mypicture-1258720957.cos.ap-nanjing.myqcloud.com/image-20250702131329038.png)
 
-```json
-studio配置
-
-```
+stdio配置
 
 ![image-20250702131307661](https://mypicture-1258720957.cos.ap-nanjing.myqcloud.com/image-20250702131307661.png)
 
-![image-20250702114757460](https://mypicture-1258720957.cos.ap-nanjing.myqcloud.com/image-20250702114757460.png)
+![img](https://mypicture-1258720957.cos.ap-nanjing.myqcloud.com/Obsidian/QQ_1751461596354.png)
 
 ### **跨平台注意事项**
 
@@ -344,7 +376,7 @@ uvx zhongyao-mcp-server --verbose
 
 **作者**:  zhouqingyu666  邮箱 ：zhouqingyu666@aisino.com
 
-**版本**: v0.0.3
+**版本**: v0.0.5
 
 - 初始版本发布
 - 支持文生图、文生视频、图生视频、文字生成语音、中药短视频功能
