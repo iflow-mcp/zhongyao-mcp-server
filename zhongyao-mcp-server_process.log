@@ -1,0 +1,5 @@
+[2025-11-21 00:00:00] [✅] 获取项目信息: zhongyao-mcp-server, https://github.com/zhouqyu666/zhongyao-mcp-server
+[2025-11-21 00:00:01] [✅] 阅读代码: Python项目,入口点zhongyao-mcp-server
+[2025-11-21 00:00:02] [✅] 修改配置文件: 已将name改为iflow-mcp_zhongyao-mcp-server
+[2025-11-21 00:00:03] [✅] 构建项目: 构建成功
+[2025-11-21 00:00:04] [✅] 本地测试: 测试通过,发现5个工具
